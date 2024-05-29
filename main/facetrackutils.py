@@ -9,11 +9,9 @@ import serial
 import cv2 as cv
 
 
-#yunet model
-model = YuNet(modelPath=r"C:\Users\ASUS\Downloads\face_detection_yunet_2023mar.onnx",)
-
 #haarcascade initiation
-face_classifier = cv2.CascadeClassifier(r"haarcascade_frontalface_default.xml")
+face_classifier = cv2.CascadeClassifier(r"main\allmodels\haarcascade_frontalface_default.xml")
+
 
 #yunet class
 class YuNet:
