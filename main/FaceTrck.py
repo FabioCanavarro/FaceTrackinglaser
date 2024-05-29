@@ -7,7 +7,7 @@ import multiprocessing as mp
 from openvino.runtime import Core
 import serial
 import cv2 as cv
-from facetrackutils import *
+from main.facetrackutils import *
 
 #yunet model
 model = YuNet(modelPath=r"C:\Users\ASUS\Downloads\face_detection_yunet_2023mar.onnx",)
