@@ -1,12 +1,9 @@
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 import time
 from deepface import DeepFace as df
 import multiprocessing as mp
-from openvino.runtime import Core
 import serial
-import cv2 as cv
 from main.facetrackutils import *
 
 #yunet model

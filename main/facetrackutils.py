@@ -84,6 +84,7 @@ def visualize(image, results, box_color=(0, 255, 0), text_color=(0, 0, 255), fps
     return output
 
 
+
 #functions
 def show(img):
     """ Takes an image array as a parameter and shows the image but bigger, useful in jupyter"""
