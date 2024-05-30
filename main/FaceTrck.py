@@ -13,7 +13,7 @@ model = YuNet(modelPath=r"main\allmodels\face_detection_yunet_2023mar.onnx",)
 face_classifier = cv2.CascadeClassifier(r"main\allmodels\haarcascade_frontalface_default.xml")
     
 #open serial port
-ser = serial.Serial("COM3",9600)
+# ser = serial.Serial("COM3",9600)
 
 
 #main code
@@ -131,20 +131,20 @@ if ret == True:
                 cmd = "X{}Y{}".format(headx,heady)
                 
                 #print servo coordinate
-                print(cmd)
-                cmd = cmd + "\r"
-                try:
-                    #write to the arduino
-                    ser.write(cmd.encode())
-                except:
-                    print("fail at",cmd)
-                    serialfail +=1
-                    try:
-                        if serialfail >= 5:
-                            ser = serial.Serial("COM3",9600)
-                            print("serial Reopened")
-                    except:
-                        serialfail -= 1
+                # print(cmd)
+                # cmd = cmd + "\r"
+                # try:
+                #     #write to the arduino
+                #     ser.write(cmd.encode())
+                # except:
+                #     print("fail at",cmd)
+                #     serialfail +=1
+                #     try:
+                #         if serialfail >= 5:
+                #             ser = serial.Serial("COM3",9600)
+                #             print("serial Reopened")
+                #     except:
+                #         serialfail -= 1
         #check again
         k = cv2.waitKey(1) & 0XFF
         if k == 27:
