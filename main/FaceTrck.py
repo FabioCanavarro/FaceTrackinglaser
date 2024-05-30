@@ -4,7 +4,7 @@ import time
 from deepface import DeepFace as df
 import multiprocessing as mp
 import serial
-from main.facetrackutils import *
+from facetrackutils import *
 
 #yunet model
 model = YuNet(modelPath=r"main\allmodels\face_detection_yunet_2023mar.onnx",)
