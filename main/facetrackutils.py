@@ -58,8 +58,20 @@ class YuNet:
         # Forward
         faces = self._model.detect(image)
         return np.array([]) if faces[1] is None else faces[1]
-
+#yunet extra function to visualize images
 def visualize(image, results, box_color=(0, 255, 0), text_color=(0, 0, 255), fps=None):
+    """ putting a border to all face detected to visualize the faces detected in the frame and also highlight any eyes, nose and mouth in the image
+    
+    Args:
+        image (numpy int array): the image that is to have border of the faces
+        results (numpy int array): results of the yunet infer method on an image
+        box_color (tuple, optional):  The color of the box displayed must be a tuple in (R,G,B) ,Defaults to (0, 255, 0).
+        text_color (tuple, optional): The color of the text displayed must be a tuple in (R,G,B) ,Defaults to (0, 0, 255).
+        fps (boolean, optional): If None the fps will not be displayed else it will display the fps ,Defaults to None.
+
+    Returns:
+        matrix: the image after putting borders on the face
+    """
     output = image.copy()
     landmark_color = [
         (255,   0,   0), # right eye
@@ -85,6 +97,12 @@ def visualize(image, results, box_color=(0, 255, 0), text_color=(0, 0, 255), fps
 
 
 
+<<<<<<< HEAD
+=======
+model = YuNet(modelPath=r"main\allmodels\face_detection_yunet_2023mar.onnx",)
+
+
+>>>>>>> add_yunet
 #functions
 def show(img):
     """ Takes an image array as a parameter and shows the image but bigger, useful in jupyter"""
@@ -102,7 +120,11 @@ def detect_face (img):
     face_img = img.copy()
     face_rect = face_classifier.detectMultiScale(face_img,1.15,3)
     for (x,y,w,h) in face_rect:
-        cv2.rectangle(face_img,(x,y),(x+w,y+h),(255,255,255),2)
+        h, w, _ = img[y:y+h,x:x+w].shape
+        model.setInputSize([w, h])
+        score = model.infer(img[y:y+h,x:x+w])
+        if score.shape[0] != 0:
+            cv2.rectangle(face_img,(x,y),(x+w,y+h),(255,255,255),2)
     return face_img
 
 
@@ -117,11 +139,19 @@ def first_face(img):
     v = 0
     xa,ya,wa,ha = 0,0,0,0
     for (x,y,w,h) in face_rect:
-        area = w * h
-        if area >= v:
-            xa,ya,wa,ha = x,y,w,h
-            v = area
-            cv2.rectangle(face_img,(xa,ya),(xa+wa,ya+ha),(255,255,255),2)
+        h, w, _ = img[y:y+h,x:x+w].shape
+        model.setInputSize([w, h])
+        score = model.infer(img[y:y+h,x:x+w])
+        if score.shape[0] != 0:
+            area = w * h
+            
+            if area >= v:
+                xa,ya,wa,ha = x,y,w,h
+                v = area
+                
+                cv2.rectangle(face_img,(xa,ya),(xa+wa,ya+ha),(255,255,255),2)
+        else:
+            continue
     if v == 0:
         ret = False
     elif v != 0:
@@ -140,9 +170,15 @@ def first_rect(img):
     xa,ya,wa,ha = 0,0,0,0
     for (x,y,w,h) in face_rect:
         area = w * h
-        if area >= v:
-            xa,ya,wa,ha = x,y,w,h
-            v = area
+        h, w, _ = img[y:y+h,x:x+w].shape
+        model.setInputSize([w, h])
+        score = model.infer(img[y:y+h,x:x+w])
+        if score.shape[0] != 0:
+            if area >= v:
+                xa,ya,wa,ha = x,y,w,h
+                v = area
+        else:
+            continue
     if v == 0:
         ret = False
     elif v != 0:
