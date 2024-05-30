@@ -73,10 +73,11 @@ if ret == True:
         
         #reset the tracker every 5 second
         if time.time() >= (timer + 5):
-            print("RESETTED")
-            ret, roi = first_rect(frame)
-            tracker = cv2.TrackerCSRT_create()
+            
             try:
+                print("RESETTED")
+                ret, roi = first_rect(frame)
+                tracker = cv2.TrackerCSRT_create()
                 ret = tracker.init(frame,roi)
             except:
                 cv2.imshow("frame",frame)
