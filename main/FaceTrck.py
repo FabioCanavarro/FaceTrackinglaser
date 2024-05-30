@@ -45,7 +45,7 @@ print("starting!!!!!")
 #get width and height
 width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-frame =cv2.flip(frame,0)
+# frame =cv2.flip(frame,0)
 
 #getting the rectangle of the biggest face
 ret, roi = first_rect(frame)
@@ -66,7 +66,7 @@ if ret == True:
         ret, frame = cap.read()
         
         #flipping the frame
-        frame =cv2.flip(frame,0)
+        # frame =cv2.flip(frame,0)
         
         #mapping the the rectangle coordinate to a tuple
         (x,y,w,h) = tuple(map(int,roi))
@@ -156,7 +156,7 @@ else:
     print("please reset it")
     while True:
         ret, frame = cap.read()
-        frame =cv2.flip(frame,0)
+        # frame =cv2.flip(frame,0)
         cv2.imshow("frame",frame)
 
 
