@@ -97,12 +97,9 @@ def visualize(image, results, box_color=(0, 255, 0), text_color=(0, 0, 255), fps
 
 
 
-<<<<<<< HEAD
-=======
+
 model = YuNet(modelPath=r"main\allmodels\face_detection_yunet_2023mar.onnx",)
 
-
->>>>>>> add_yunet
 #functions
 def show(img):
     """ Takes an image array as a parameter and shows the image but bigger, useful in jupyter"""
