@@ -6,7 +6,7 @@ from deepface import DeepFace as df
 import multiprocessing as mp
 from openvino.runtime import Core
 import serial
-import cv2 as cv
+
 
 
 #haarcascade initiation
@@ -24,7 +24,7 @@ class YuNet:
         self._backendId = backendId
         self._targetId = targetId
 
-        self._model = cv.FaceDetectorYN.create(
+        self._model = cv2.FaceDetectorYN.create(
             model=self._modelPath,
             config="",
             input_size=self._inputSize,
@@ -41,7 +41,7 @@ class YuNet:
     def setBackendAndTarget(self, backendId, targetId):
         self._backendId = backendId
         self._targetId = targetId
-        self._model = cv.FaceDetectorYN.create(
+        self._model = cv2.FaceDetectorYN.create(
             model=self._modelPath,
             config="",
             input_size=self._inputSize,
@@ -69,18 +69,18 @@ def visualize(image, results, box_color=(0, 255, 0), text_color=(0, 0, 255), fps
         (  0, 255, 255)  # left mouth corner
     ]
     if fps is not None:
-        cv.putText(output, 'FPS: {:.2f}'.format(fps), (0, 15), cv.FONT_HERSHEY_SIMPLEX, 0.5, text_color)
+        cv2.putText(output, 'FPS: {:.2f}'.format(fps), (0, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.5, text_color)
 
     for det in results:
         bbox = det[0:4].astype(np.int32)
-        cv.rectangle(output, (bbox[0], bbox[1]), (bbox[0]+bbox[2], bbox[1]+bbox[3]), box_color, 2)
+        cv2.rectangle(output, (bbox[0], bbox[1]), (bbox[0]+bbox[2], bbox[1]+bbox[3]), box_color, 2)
 
         conf = det[-1]
-        cv.putText(output, '{:.4f}'.format(conf), (bbox[0], bbox[1]+12), cv.FONT_HERSHEY_DUPLEX, 0.5, text_color)
+        cv2.putText(output, '{:.4f}'.format(conf), (bbox[0], bbox[1]+12), cv2.FONT_HERSHEY_DUPLEX, 0.5, text_color)
 
         landmarks = det[4:14].astype(np.int32).reshape((5,2))
         for idx, landmark in enumerate(landmarks):
-            cv.circle(output, landmark, 2, landmark_color[idx], 2)
+            cv2.circle(output, landmark, 2, landmark_color[idx], 2)
     return output
 
 
