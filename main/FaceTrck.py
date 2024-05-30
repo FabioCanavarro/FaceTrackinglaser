@@ -132,8 +132,8 @@ if ret == True:
                 cmd = "X{}Y{}".format(headx,heady)
                 
                 #print servo coordinate
-                print(cmd)
-                cmd = cmd + "\r"
+                # print(cmd)
+                # cmd = cmd + "\r"
                 # try:
                 #     #write to the arduino
                 #     ser.write(cmd.encode())
