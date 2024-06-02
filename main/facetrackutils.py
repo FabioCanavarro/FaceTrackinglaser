@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import time
 from deepface import DeepFace as df
 import multiprocessing as mp
-from openvino.runtime import Core
 import serial
 
 
@@ -189,3 +188,21 @@ def findforehead(rect):
     yhead = y + (h/2)
     # the yhead is just unsure, i will try to input diffrent variable to divide h with
     return (xhead,yhead)
+
+def recog(frame, coordinates, database):
+    """identify the person in the image
+    Args:
+        frame (array): the image which is to be recognize
+        coordinates (tuple): The coordinate of the face which consist of (x,y,w,h)
+        database (path): a path to a folder which consist of the database of photos
+    Returns:
+        array: the image
+    """
+    ret = False
+    x, y, w, h = coordinates  # Corrected tuple unpacking
+    dframe = (np.array(df.find(frame, database, "ArcFace", enforce_detection=True, silent=True))).tolist()
+    imgpath = dframe[0][0][0]  # Direct access to the element
+    if imgpath is not None:
+        ret = True
+        name = imgpath.split("\\")[-1].split(".jpeg")[0]  # Optimized string operations
+    return ret, name

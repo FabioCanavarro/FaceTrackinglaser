@@ -7,6 +7,9 @@ if __name__ == "__main__":
     import serial
     from facetrackutils import *
     
+    #Database of the image
+    database = r"D:\Fabio\FaceTrackingDetection\database"
+    
     #yunet model
     model = YuNet(modelPath=r"main\allmodels\face_detection_yunet_2023mar.onnx",)
 
@@ -58,7 +61,7 @@ if __name__ == "__main__":
             try:
                 tracker.init(frame,roi)
                 print("working")
-            except:
+            except Exception:
                 print("idling")
                 ret, frame = cap.read()
                 cv2.imshow("frame",frame)
@@ -92,15 +95,24 @@ if __name__ == "__main__":
                         tracker = cv2.TrackerCSRT_create()
                         ret = tracker.init(frame,roi)
                         error = False
-                    except:
+                    except Exception:
                         print("idles")
                         cv2.imshow("frame",frame)
                         cv2.waitKey(1)
                         continue
+                    try:
+                        ret, name = recog(frame,(x,y,w,h),database)
+                    except Exception:
+                        print("face not recognized")
                     timer = time.time()
                 else:
                     #if timer isnt over in 5 second just update it
-                    success, roi = tracker.update(frame)
+                    try:
+                        success, roi = tracker.update(frame)
+                    except Exception:
+                        cv2.imshow(frame)
+                        cv2.waitKey(1)
+                    
                 
                 
                 a = cv2.waitKey(1) & 0XFF
@@ -111,19 +123,32 @@ if __name__ == "__main__":
                     tracker = cv2.TrackerCSRT_create()
                     ret, roi = first_rect(frame)
                     try:
+                        try:
+                            ret, name = recog(frame,(x,y,w,h),database)
+                        except Exception:
+                            print("face not recognized")
                         ret = tracker.init(frame,roi)
                         success, roi = tracker.update(frame)
-                    except:
+                    except Exception:
                         print("manual reset error")
                         fail += 1
                         if fail >= 50:
                             break
+                    
                 
                 #mapping the the rectangle coordinate to a tuple
                 (x,y,w,h) = tuple(map(int,roi))
                 
                 #if updating the tracker is a success then continue with the main code
                 if success == True:
+                    
+                    
+                    #recognize the face
+                    try:
+                        cv2.putText(frame, name, (x + int(w/3), y + h + 14), 1, 1, (255, 255, 255), 1)
+                    except Exception:
+                        print("error")
+                    
                     
                     #put fps and a border on the persons face
                     cv2.rectangle(frame,(x,y),(x+w,y+h),(0,0,0),5) 
@@ -189,3 +214,4 @@ if __name__ == "__main__":
 #For March3 or this afternoon
 """ find the length and height of the camera, and then divide it to fit it inside (45 -> 180) <----(by adding 45 and divide by 135) of y and 180 of x"""
 #for monday find interpolation for y 
+
