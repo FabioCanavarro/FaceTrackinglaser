@@ -140,18 +140,13 @@ def first_face(img):
         score = model.infer(img[y:y+h,x:x+w])
         if score.shape[0] != 0:
             area = w * h
-            
             if area >= v:
                 xa,ya,wa,ha = x,y,w,h
                 v = area
-                
                 cv2.rectangle(face_img,(xa,ya),(xa+wa,ya+ha),(255,255,255),2)
         else:
             continue
-    if v == 0:
-        ret = False
-    elif v != 0:
-        ret = True
+    ret = v != 0
     return ret, face_img
 
 def first_rect(img):
@@ -169,25 +164,18 @@ def first_rect(img):
         h, w, _ = img[y:y+h,x:x+w].shape
         model.setInputSize([w, h])
         score = model.infer(img[y:y+h,x:x+w])
-        if score.shape[0] != 0:
-            if area >= v:
-                xa,ya,wa,ha = x,y,w,h
-                v = area
+        if (score.shape[0] != 0) and (area >= v):
+            xa,ya,wa,ha = x,y,w,h
+            v = area
         else:
             continue
-    if v == 0:
-        ret = False
-    elif v != 0:
-        ret = True
+    ret = v != 0
     return ret, (xa,ya,wa,ha)
 
 def findforehead(rect):
     x,y,w,h = rect
-    #calc
-    xhead = x + (w/2)
-    yhead = y + (h/2)
     # the yhead is just unsure, i will try to input diffrent variable to divide h with
-    return (xhead,yhead)
+    return (x + (w/2),y + (h/2))
 
 def recog(frame, coordinates, database):
     """identify the person in the image

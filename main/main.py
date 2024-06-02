@@ -104,6 +104,7 @@ if __name__ == "__main__":
                         ret, name = recog(frame,(x,y,w,h),database)
                     except Exception:
                         print("face not recognized")
+                        name = None
                     timer = time.time()
                 else:
                     #if timer isnt over in 5 second just update it
@@ -127,6 +128,7 @@ if __name__ == "__main__":
                             ret, name = recog(frame,(x,y,w,h),database)
                         except Exception:
                             print("face not recognized")
+                            name = None
                         ret = tracker.init(frame,roi)
                         success, roi = tracker.update(frame)
                     except Exception:
