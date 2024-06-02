@@ -200,7 +200,7 @@ def recog(frame, coordinates, database):
     """
     ret = False
     x, y, w, h = coordinates  # Corrected tuple unpacking
-    dframe = (np.array(df.find(frame, database, "ArcFace", enforce_detection=True, silent=True))).tolist()
+    dframe = (np.array(df.find(frame[y:y+h,x:x+w], database, "ArcFace", enforce_detection=True, silent=True))).tolist()
     imgpath = dframe[0][0][0]  # Direct access to the element
     if imgpath is not None:
         ret = True
