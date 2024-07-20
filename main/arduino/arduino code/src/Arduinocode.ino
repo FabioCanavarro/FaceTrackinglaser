@@ -1,5 +1,6 @@
 /* arduino code*/
 #include<Servo.h>
+#include <Arduino.h>
 
 Servo serX;
 Servo serY;
