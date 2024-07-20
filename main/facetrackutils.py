@@ -1,11 +1,8 @@
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
-import time
 from deepface import DeepFace as df
 import multiprocessing as mp
-import serial
-
 
 
 #haarcascade initiation

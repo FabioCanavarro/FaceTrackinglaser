@@ -1,4 +1,30 @@
 if __name__ == "__main__":
+    
+    #----------------preresquisite------------------
+    #opencv-contrib-python
+    #numpy
+    #deepface
+    #multiprocessing
+    #pyserial
+    #arduino connected to specific port
+    
+    #variables please configure both of this before starting the code
+    #port
+    COM = 6
+    #squeeze image coordinate to servo angle
+    x_interpolate_start = 56
+    y_interpolate_start = 129
+    
+    x_interpolate_end = 57
+    y_interpolate_end = 124
+    
+    #reduce the servo angle by some bias
+    x_interpolate_bias = 20
+    y_interpolate_bias = 14
+    
+    
+    
+    #-------------------------Imports------------------------------
     import cv2
     import numpy as np
     import time
@@ -6,6 +32,12 @@ if __name__ == "__main__":
     import multiprocessing as mp
     import serial
     from facetrackutils import *
+    
+    
+    #delete any errror
+    cap = cv2.VideoCapture(0)
+    cap.release()
+    cv2.destroyAllWindows()   
     
     #Database of the image
     database = r"D:\Fabio\FaceTrackingDetection\database"
@@ -17,7 +49,7 @@ if __name__ == "__main__":
     face_classifier = cv2.CascadeClassifier(r"main\allmodels\haarcascade_frontalface_default.xml")
         
     #open serial port
-    # ser = serial.Serial("COM3",9600)
+    ser = serial.Serial("COM" + str(COM),9600)
 
 
     #main code
@@ -103,8 +135,15 @@ if __name__ == "__main__":
                     try:
                         ret, name = recog(frame,(x,y,w,h),database)
                     except Exception:
-                        print("face not recognized")
-                        name = None
+                        
+                            try:
+                                ret, name = recog(frame,(x,y,w,h),database)
+                            except Exception:
+                                print("face not recognized")
+                                name = None
+                            
+                            
+                            
                     timer = time.time()
                 else:
                     #if timer isnt over in 5 second just update it
@@ -156,14 +195,17 @@ if __name__ == "__main__":
                     cv2.rectangle(frame,(x,y),(x+w,y+h),(0,0,0),5) 
                     cv2.putText(frame,"Face Detected X{}Y{}".format(x,y),(x,y-4),cv2.FONT_HERSHEY_SIMPLEX,0.35,(255,0,0),1)
                     
+                    
+                    
+                    #--------------------------------Arduino-----------------------------------
                     #find the forehead coordinate
                     headx,heady = findforehead(((x,y,w,h)))
 
                     #interpolate the coordinate to the servo
                     
                     #please configure this as my servo isnt rotating 180 degree but more than 200 degree
-                    headx = np.interp(headx,[0,width],[56,129]) -20
-                    heady = np.interp(heady,[0,height],[57,124]) -14
+                    headx = np.interp(headx,[0,width],[x_interpolate_start,x_interpolate_end]) -x_interpolate_bias
+                    heady = np.interp(heady,[0,height],[y_interpolate_start,x_interpolate_end]) -y_interpolate_bias
                     
                     #if the coordinate is not negative or more than 180 send the data to the arduino
                     if ((heady >= 0) and(heady <= 180)) and ((headx >= 0) and(headx <= 180)) and ((time.time()*1000) >= timers + 5):
@@ -173,21 +215,24 @@ if __name__ == "__main__":
                         #string to send to arduino
                         cmd = "X{}Y{}".format(headx,heady)
                         
-                        #print servo coordinate
-                        # print(cmd)
-                        # cmd = cmd + "\r"
-                        # try:
-                        #     #write to the arduino
-                        #     ser.write(cmd.encode())
-                        # except:
-                        #     print("fail at",cmd)
-                        #     serialfail +=1
-                        #     try:
-                        #         if serialfail >= 5:
-                        #             ser = serial.Serial("COM3",9600)
-                        #             print("serial Reopened")
-                        #     except:
-                        #         serialfail -= 1
+                        # print servo coordinate
+                        
+                        cmd = cmd + "\r"
+                        try:
+                            #write to the arduino
+                            print(cmd)
+                            ser.write(cmd.encode())
+                            print("success")
+                        except:
+                            print("fail at",cmd)
+                            serialfail +=1
+                            try:
+                                if serialfail >= 5:
+                                    ser = serial.Serial("COM" + str(COM),9600)
+                                    print("serial Reopened")
+                            except:
+                                serialfail -= 1
+                                
                 #check again
                 k = cv2.waitKey(1) & 0XFF
                 if k == 27:
