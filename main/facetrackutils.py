@@ -188,9 +188,8 @@ def recog(frame, coordinates, database):
     """
     ret = False
     x, y, w, h = coordinates  # Corrected tuple unpacking
-    dframe = (np.array(df.find(frame[y:y+h,x:x+w], database, "ArcFace", enforce_detection=True, silent=True))).tolist()
-    imgpath = dframe[0][0][0]  # Direct access to the element
-    if imgpath is not None:
+    dframe = df.find(frame[y:y+h,x:x+w], database, "ArcFace", enforce_detection=True, silent=True)[0].values[0][0]
+    if dframe is not None:
         ret = True
-        name = imgpath.split("\\")[-1].split(".jpeg")[0]  # Optimized string operations
+        name = dframe.split("\\")[-1].split(".jpeg")[0].split(".jpg")[0].split(".png")[0]
     return ret, name
