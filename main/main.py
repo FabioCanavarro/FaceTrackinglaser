@@ -189,6 +189,7 @@ if __name__ == "__main__":
                         cv2.putText(frame, name, (x + int(w/3), y + h + 14), 1, 1, (255, 255, 255), 1)
                     except Exception:
                         print("error")
+                        
                     
                     
                     #put fps and a border on the persons face
