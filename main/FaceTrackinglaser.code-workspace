@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"name": "arduino code",
+			"path": "arduino/arduino code"
+		}
+	],
+	"settings": {}
+}
